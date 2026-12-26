@@ -15,7 +15,7 @@ const browser = await chromium.launch();
 // 1. The live card: change the batch, then the typeface. One frame per state, held in the GIF.
 const p = await (await browser.newContext({ viewport: { width: 1000, height: 1250 }, deviceScaleFactor: 1.5 })).newPage();
 await p.goto(card); await p.evaluate(() => localStorage.clear()); await p.reload(); await p.waitForTimeout(300);
-const clip = await p.evaluate(() => { const r = document.querySelector('#app').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: 1040 }; });
+const clip = await p.evaluate(() => { const r = document.querySelector('#app').getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, height: 860 }; });
 const shots = [];
 const shot = async (hold) => { const f = path.join(tmp, `f${String(shots.length).padStart(2, '0')}.png`); await p.screenshot({ path: f, clip }); shots.push([f, hold]); };
 const tap = async (sel, text) => { await p.locator(sel, text ? { hasText: text } : {}).first().click(); await p.waitForTimeout(150); };

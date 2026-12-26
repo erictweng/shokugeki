@@ -101,9 +101,9 @@ out/milk-bread-rolls/
 flowchart LR
   J["recipe.json"] --> B["build.py"]
   T["templates/card.html<br>+ common.css / common.js"] --> B
-  B --> H["card-&lt;layout&gt;.html<br>(self-contained)"]
-  H -- "headless Chrome,<br>fit to one page" --> P["card-&lt;layout&gt;.pdf"]
-  P -- "Quick Look" --> I["card-&lt;layout&gt;.png"]
+  B --> H["card-editorial.html<br>(self-contained)"]
+  H -- "headless Chrome,<br>fit to one page" --> P["card-editorial.pdf"]
+  P -- "Quick Look" --> I["card-editorial.png"]
 ```
 
 `build.py` inlines the recipe, the photo and the shared code into the template. The page lays itself out and zooms to fill exactly one page. If Chrome's print layout still spills onto a second page, the build retries a touch smaller until it fits.
