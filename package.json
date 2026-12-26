@@ -1,0 +1,11 @@
+{
+  "name": "shokugeki",
+  "private": true,
+  "type": "module",
+  "description": "Editorial recipe cards: one recipe JSON in, an interactive card and a 1-page PDF out.",
+  "scripts": {
+    "build": "python3 build.py examples/milk-bread-rolls.json --layout all",
+    "test": "node tests/card.mjs examples/milk-bread-rolls.json"
+  },
+  "devDependencies": { "playwright": "1.65.1" }
+}

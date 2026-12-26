@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="kind" content="print">
+<meta name="variants" content="refined,editorial,gallery">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>Shokugeki card</title>
+<!--VARIANT-->
+<!--INJECT-->
+<style>
+@page { size: letter; margin: 0; }
+* { -webkit-print-color-adjust: exact; print-color-adjust: exact; box-sizing: border-box; }
+:root {
+  --ink: #1d1a17; --ink2: #4f4840; --ink3: #8c8276; --accent: #9a7b4f; --tint: #f5f0e7; --hair: rgba(60, 45, 25, .14); --hair2: rgba(60, 45, 25, .07);
+  --display: Didot, "Bodoni 72", serif; --body: "Avenir Next", "Helvetica Neue", sans-serif;
+  --display-w: 400; --display-style: normal; --r: 12px;
+}
+html[data-font=bodoni] { --display: "Bodoni 72", Didot, serif; --body: "Gill Sans", "Avenir Next", sans-serif; }
+html[data-font=baskerville] { --display: Baskerville, Georgia, serif; --body: Baskerville, Georgia, serif; --display-style: italic; }
+html[data-font=cochin] { --display: Cochin, Baskerville, serif; --body: Optima, "Avenir Next", sans-serif; }
+html[data-font=snell] { --display: "Snell Roundhand", cursive; --body: Palatino, serif; --display-w: 700; }
+html, body { margin: 0; background: #fdfcf9; color: var(--ink); font: 400 9.7pt/1.5 var(--body); }
+#app { position: relative; padding: 0.55in 0.6in 0.42in; overflow: hidden;
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='1.1' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .35  0 0 0 0 .28  0 0 0 .08 0'/></filter><rect width='180' height='180' filter='url(%23n)'/></svg>"), #fdfcf9; }
+
+/* type */
+.lab { font: 600 7.3pt/1 var(--body); letter-spacing: .24em; text-transform: uppercase; color: var(--accent); margin: 0 0 11px; display: flex; align-items: center; gap: 12px; }
+.lab .dough { order: 3; font-weight: 500; letter-spacing: .1em; text-transform: none; color: var(--ink3); font-size: 7.6pt; }
+.lab::after { order: 2;  content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--hair), transparent 85%); }
+html[data-font=baskerville] .lab, html[data-font=snell] .lab { letter-spacing: .12em; }
+.by { font: 500 7.4pt var(--body); letter-spacing: .26em; text-transform: uppercase; color: var(--ink3); }
+h1 { font: var(--display-style) var(--display-w) 58pt/0.95 var(--display); margin: 10px 0 6px; letter-spacing: -.012em; }
+.sub { font: italic 400 13.5pt var(--display); color: var(--ink2); }
+html[data-font=snell] .sub { font-family: Palatino, serif; }
+.rule { width: 46px; height: 1px; background: var(--accent); margin: 16px 0 13px; }
+.blurb { margin: 0; max-width: 3.9in; font-size: 10.4pt; line-height: 1.55; color: var(--ink2); }
+
+/* boxes: one gentle style, one tint */
+.box { background: rgba(255,255,255,.78); border: 1px solid var(--hair); border-radius: var(--r); padding: 16px 18px 14px; }
+.tint { background: var(--tint); border-radius: var(--r); padding: 16px 18px 14px; }
+
+/* stats: a row of cells split by hairlines */
+.stats { display: flex; flex-wrap: wrap; row-gap: 12px; overflow: hidden; margin-left: -17px; }  /* each row's first divider sits off the left edge and is clipped */
+.stats .c { padding: 2px 16px 2px; border-left: 1px solid var(--hair); }
+
+.stats .k { white-space: nowrap; font: 600 6.6pt var(--body); letter-spacing: .22em; text-transform: uppercase; color: var(--ink3); }
+.stats .v { font: var(--display-style) var(--display-w) 16pt/1.15 var(--display); margin-top: 5px; white-space: nowrap; }
+.stats .v small { font: 400 8.4pt var(--body); color: var(--ink3); margin-left: 2px; font-style: normal; }
+.ctl { display: inline-flex; align-items: center; gap: 7px; }
+.ctl button { width: 22px; height: 22px; border-radius: 50%; border: 1px solid var(--hair); background: #fff; color: var(--accent); font: 300 14px/1 var(--body); cursor: pointer; padding: 0; }
+.ctl button:hover { border-color: var(--accent); }
+.pre { display: flex; gap: 6px; margin-top: 10px; align-items: center; font: 500 8pt var(--body); color: var(--ink3); }
+.pre button { border: 1px solid var(--hair); background: #fff; border-radius: 999px; padding: 3px 12px; font: 500 8.6pt var(--body); color: var(--ink2); cursor: pointer; }
+.pre button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.scale-note { margin-top: 7px; font: italic 8.4pt var(--display); color: var(--accent); }
+
+/* photo: no frame, no caption */
+.photo { border-radius: var(--r); overflow: hidden; background: #eee6da; }
+.photo.none { display: grid; place-items: center; background: var(--tint); padding: 24px; text-align: center; }
+.photo.none span { font: italic 400 26pt/1.1 var(--display); color: var(--accent); }
+.photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* ingredients */
+.ing .g { font: italic 400 10.5pt var(--display); color: var(--ink3); margin: 9px 0 2px; break-after: avoid; }
+html[data-font=snell] .ing .g { font-family: Palatino, serif; font-size: 9.5pt; }
+.ing .grp { break-inside: avoid; }
+.ing .grp:first-of-type .g { margin-top: 0; }
+.ing .r { display: flex; align-items: baseline; gap: 6px; padding: 2px 0; }
+.ing .r .nm { flex: none; max-width: 70%; }
+.ing .r .dots { flex: 1; border-bottom: 1px dotted rgba(60,45,25,.3); transform: translateY(-3px); min-width: 8px; }
+.ing .r .q { white-space: nowrap; text-align: right; }
+.ing .r .q .num { font: var(--display-style) var(--display-w) 11.5pt/1 var(--display); font-variant-numeric: lining-nums tabular-nums; }
+.ing .r .q .u { font-size: 8.2pt; color: var(--ink3); margin-left: 1px; }
+.ing .r .q i { font: italic 9pt var(--display); color: var(--ink2); }
+.ing .r.chg .q .num { color: var(--accent); }
+.live .ing .r { cursor: pointer; } .ing .r.got { opacity: .35; } .ing .r.got .nm { text-decoration: line-through; }
+.ing .cols2 { column-count: 2; column-gap: 26px; }
+
+/* method */
+ol.m { margin: 0; padding: 0; list-style: none; }
+ol.m li { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 5px 0 6px; border-top: 1px solid var(--hair2); break-inside: avoid; }
+ol.m li:first-child { border-top: 0; padding-top: 0; }
+ol.m .no { font: var(--display-style) var(--display-w) 19pt/0.9 var(--display); color: var(--accent); text-align: right; }
+html[data-font=snell] ol.m .no { font-family: Palatino, serif; font-style: italic; font-weight: 400; font-size: 16pt; }
+ol.m .hd { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+ol.m .t { font-weight: 600; letter-spacing: .01em; }
+ol.m .tm { font: italic 8.6pt var(--display); color: var(--ink3); white-space: nowrap; }
+ol.m .d { color: var(--ink2); }
+.live ol.m li { cursor: pointer; } ol.m li.done { opacity: .35; }
+
+/* gear */
+.gear ul { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 14px; }
+.gear li { display: flex; align-items: center; gap: 8px; font-size: 9pt; line-height: 1.2; color: var(--ink2); }
+.gear svg { width: 18px; height: 18px; flex: none; stroke: var(--accent); fill: none; stroke-width: 1.1; stroke-linecap: round; stroke-linejoin: round; }
+
+/* notes */
+.notes ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px 22px; }
+.notes li { display: grid; grid-template-columns: 22px 1fr; gap: 6px; color: var(--ink2); font-size: 9.3pt; }
+.notes li .n { font: italic var(--display-w) 11pt/1.2 var(--display); color: var(--accent); }
+.notes li.keep { grid-column: 1 / -1; color: var(--ink); border-top: 1px solid var(--hair); padding-top: 8px; margin-top: 2px; }
+
+.foot { display: flex; justify-content: space-between; gap: 14px; font-size: 7.2pt; letter-spacing: .04em; color: var(--ink3); padding-top: 10px; border-top: 1px solid var(--hair); }
+
+/* ---------- layouts ---------- */
+.page { display: grid; gap: 20px 24px; }
+.page > * { min-width: 0; }
+.head { grid-area: head; } .stats { grid-area: stats; } .photo { grid-area: photo; } .ing { grid-area: ing; }
+.method { grid-area: method; } .gear { grid-area: gear; } .notes { grid-area: notes; } .foot { grid-area: foot; }
+
+/* A · Refined: today's canvas card, cleaned up: big photo, stats row, aligned columns, fewer boxes */
+html[data-layout=refined] .page { grid-template-columns: 1fr 2.7in;
+  grid-template-areas: "head photo" "stats photo" "ing ing" "method gear" "method notes" "foot foot"; }
+html[data-layout=refined] .photo { min-height: 3.1in; }
+html[data-layout=refined] .stats { align-self: end; }
+html[data-layout=refined] .notes ol { grid-template-columns: 1fr; }
+html[data-layout=refined] .method { align-self: stretch; }
+
+/* B · Editorial: magazine opener. Title left, tall photo right; ingredients a narrow column; method free on the canvas */
+html[data-layout=editorial] .page { grid-template-columns: 2.55in 1fr 2.9in; gap: 22px 28px;
+  grid-template-areas: "head head photo" "stats stats photo" "ing method method" "gear method method" "notes notes notes" "foot foot foot"; }
+html[data-layout=editorial] .photo { min-height: 3.4in; }
+html[data-layout=editorial] h1 { font-size: 64pt; }
+html[data-layout=editorial] .stats { align-self: end; padding-top: 14px; border-top: 1px solid var(--hair); }
+html[data-layout=editorial] .ing, html[data-layout=editorial] .gear { background: none; border: 0; padding: 0; }
+html[data-layout=editorial] .method { background: none; border: 0; padding: 0 0 0 26px; border-left: 1px solid var(--hair); }
+html[data-layout=editorial] ol.m { column-count: 2; column-gap: 26px; }
+html[data-layout=editorial] ol.m li:first-child, html[data-layout=editorial] ol.m li { border-top: 0; padding-top: 3px; }
+html[data-layout=editorial] .notes ol { grid-template-columns: 1fr 1fr; }
+
+/* C · Gallery: cookbook page. Photo band on top, title and stats under it, two columns, notes at the foot */
+html[data-layout=gallery] .page { grid-template-columns: 1fr 1fr; gap: 20px 26px;
+  grid-template-areas: "photo photo" "head stats" "ing method" "gear method" "notes notes" "foot foot"; }
+html[data-layout=gallery] .photo { height: 2.7in; }
+html[data-layout=gallery] .photo img { object-position: 50% 40%; }
+html[data-layout=gallery] h1 { font-size: 50pt; margin-top: 6px; }
+html[data-layout=gallery] .head .rule { display: none; }
+html[data-layout=gallery] .blurb { margin-top: 8px; }
+html[data-layout=gallery] .stats { display: grid; grid-template-columns: auto auto; row-gap: 14px; margin-left: 0; }
+html[data-layout=gallery] .stats .c:first-child { border-left: 0; padding-left: 0; }
+html[data-layout=gallery] .stats .c:nth-child(3) { border-left: 0; padding-left: 0; }
+html[data-layout=gallery] .notes ol { grid-template-columns: 1fr 1fr; }
+
+/* live: on a quiet table, with the switchers above */
+.bar { display: none; }
+.live .bar { display: flex; flex-wrap: wrap; gap: 6px 14px; justify-content: center; align-items: center; margin: 16px auto 0; font: 500 12px "Avenir Next", sans-serif; color: #8c8276; }
+.live .bar .grp { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; justify-content: center; }
+.live .bar button { border: 1px solid #ddd5c8; background: #fff; border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: 13px; color: #1d1a17; }
+.live .bar button.on { background: #1d1a17; color: #fff; border-color: #1d1a17; }
+html.live, .live body { background: #ebe7e0; }
+.live #app { max-width: 8.5in; margin: 14px auto 30px; border-radius: 3px; box-shadow: 0 1px 2px rgba(0,0,0,.05), 0 14px 38px rgba(40,30,15,.12); }
+@media (max-width: 760px) {
+  .live #app { padding: 24px 18px 18px; margin: 10px 0 20px; }
+  .live .page { grid-template-columns: 1fr !important; grid-template-areas: "photo" "head" "stats" "ing" "method" "gear" "notes" "foot" !important; }
+  .live .photo { height: 2.6in; min-height: 0 !important; }
+  .live h1 { font-size: 44pt !important; }
+  .live .stats { display: grid !important; grid-template-columns: auto auto !important; row-gap: 14px; margin-left: 0 !important; }
+  .live .stats .c:first-child { border-left: 0; padding-left: 0; }
+  .live .stats .c:nth-child(3) { border-left: 0; padding-left: 0; }
+  .live .ing .cols2, .live ol.m { column-count: 1 !important; }
+  .live .method { padding-left: 0 !important; border-left: 0 !important; }
+  .live .notes ol { grid-template-columns: 1fr !important; }
+}
+</style></head>
+<body><div class="bar"></div><div id="app"></div>
+<script>
+const app = $('#app');
+const live = location.hash.startsWith('#live');
+const LAYOUTS = { refined: 'Refined', editorial: 'Editorial', gallery: 'Gallery' };
+const FONTS = { didot: 'Didot', bodoni: 'Bodoni', baskerville: 'Baskerville', cochin: 'Cochin', snell: 'Snell' };
+if (live) { document.documentElement.classList.add('live'); document.body.classList.add('live'); }
+const KEY = 'shokugeki-' + R.slug + '-' + (window.VARIANT || 'x');
+const fresh = () => ({ n: R.yield.count, got: [], done: [], layout: window.VARIANT || 'editorial', font: 'didot' });
+let st = live ? { ...fresh(), ...(JSON.parse(localStorage.getItem(KEY) || 'null') || {}) } : fresh();
+const save = () => { if (live) localStorage.setItem(KEY, JSON.stringify(st)); };
+const set = p => { Object.assign(st, p); save(); render(); };
+const toggle = (k, id) => set({ [k]: st[k].includes(id) ? st[k].filter(x => x !== id) : [...st[k], id] });
+const per = R.yield.count, S = schedule();
+// Hands-on time that grows with the batch (e.g. shaping more rolls): recipe.scaling.extra_active_min per extra batch. Estimate; 0 if unset.
+const shape = f => { const x = (R.scaling || {}).extra_active_min || 0; return Math.max(-Math.round(x * 0.75), Math.round(x * (f - 1))); };
+const who = (R.author || '').split(' · ')[0];
+const unit = R.yield.unit || 'servings';
+const svg = d => { const s = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); s.setAttribute('viewBox', '0 0 32 32'); s.innerHTML = d; return s; };
+const ICON = {
+  scale: '<rect x="4" y="14" width="24" height="13" rx="3"/><path d="M8 14v-3h16v3"/><circle cx="16" cy="20.5" r="2.5"/>',
+  mixer: '<path d="M7 10h15a4 4 0 0 1 0 8h-3"/><path d="M19 18v4"/><path d="M10 22h14l-2 6H12z"/><path d="M8 10V5h6v5"/>',
+  bowl: '<path d="M3 14h26a13 9 0 0 1-26 0z"/><path d="M11 27h10"/>',
+  bench: '<rect x="5" y="6" width="22" height="9" rx="2"/><path d="M5 15h22v10H5z"/>',
+  pin: '<rect x="7" y="13" width="18" height="7" rx="3"/><path d="M2 16.5h5M25 16.5h5"/>',
+  tray: '<path d="M3 21h26l-3 5H6z"/><ellipse cx="11" cy="17" rx="4" ry="3"/><ellipse cx="21" cy="17" rx="4" ry="3"/>',
+  spray: '<path d="M11 13h10v15H11z"/><path d="M13 13V8h6l4 2"/><path d="M26 7l3-1M26 10h3M26 13l3 1"/>',
+  thermo: '<circle cx="16" cy="24" r="4"/><path d="M14 21V6a2 2 0 0 1 4 0v15"/>',
+};
+// "1 h 5 min" → value + small unit, set like the amounts
+const timeV = m => { const t = fmtMin(m).match(/^(?:(\d+) h)?\s*(?:(\d+) min)?$/); return t[1] ? [t[1], 'h', t[2] ? [' ' + t[2], 'min'] : null] : [t[2], 'min', null]; };
+const vTime = m => { const [a, u, rest] = timeV(m); return [a, h('small', {}, u), ...(rest ? [rest[0], h('small', {}, rest[1])] : [])]; };  // flat: h() only flattens one level
+const amount = (i, f) => {
+  if (i.g == null) return h('i', {}, i.qty);
+  const v = Math.round(i.g * f * 10) / 10;
+  return [h('span', { class: 'num' }, String(v)), h('span', { class: 'u' }, ' g')];
+};
+
+function render() {
+  document.documentElement.dataset.layout = st.layout;
+  document.documentElement.dataset.font = st.font;
+  const f = st.n / per;
+  if (live) $('.bar').replaceChildren(
+    h('span', { class: 'grp' }, 'Layout', ...Object.entries(LAYOUTS).map(([k, v]) => h('button', { class: k === st.layout ? 'on' : '', onclick: () => set({ layout: k }) }, v))),
+    h('span', { class: 'grp' }, 'Typeface', ...Object.entries(FONTS).map(([k, v]) => h('button', { class: k === st.font ? 'on' : '', onclick: () => set({ font: k }) }, v))));
+
+  const head = h('div', { class: 'head' },
+    h('div', { class: 'by' }, R.byline || (who ? 'From ' + who + "'s kitchen" : '')),
+    h('h1', {}, R.name), h('div', { class: 'sub' }, R.subtitle), h('div', { class: 'rule' }),
+    R.blurb ? h('p', { class: 'blurb' }, R.blurb) : '');
+
+  const makes = live
+    ? h('span', { class: 'ctl' }, h('button', { 'aria-label': 'fewer', onclick: () => set({ n: Math.max(1, st.n - 1) }) }, '−'),
+        h('span', { class: 'n' }, st.n), h('button', { 'aria-label': 'more', onclick: () => set({ n: Math.min(48, st.n + 1) }) }, '+'))
+    : String(per);
+  const stats = h('div', { class: 'stats-wrap', style: 'grid-area:stats;align-self:end' },
+    h('div', { class: 'stats' },
+      h('div', { class: 'c' }, h('div', { class: 'k' }, 'Makes'), h('div', { class: 'v' }, makes, h('small', {}, ' ' + unit))),
+      h('div', { class: 'c' }, h('div', { class: 'k' }, 'Hands-on'), h('div', { class: 'v' }, vTime(S.hands + shape(f)))),
+      h('div', { class: 'c' }, h('div', { class: 'k' }, 'Start to table'), h('div', { class: 'v' }, vTime(S.total + shape(f)))),
+      R.temps && R.temps.bake_f ? h('div', { class: 'c' }, h('div', { class: 'k' }, 'Oven'), h('div', { class: 'v' },
+        ...(R.temps.preheat_f && R.temps.preheat_f !== R.temps.bake_f ? [`${R.temps.preheat_f}`, h('small', {}, ' → ')] : []), `${R.temps.bake_f}`, h('small', {}, '°F'))) : '',
+    ),
+    live ? h('div', { class: 'pre' }, 'Batch', [6, 12, 24, 36].map(n => h('button', { class: n === st.n ? 'on' : '', onclick: () => set({ n }) }, n))) : '',
+    st.n !== per ? h('div', { class: 'scale-note' }, `${f.toFixed(2)}× the original batch. ${(R.scaling || {}).note || 'Cooking times and temperatures stay the same.'}`) : '');
+  stats.classList.add('stats-area');
+
+  const img = (R.original || {}).image;  // optional: without a photo the panel shows the dish name, set large
+  const photo = img ? h('div', { class: 'photo' }, h('img', { src: img, alt: R.original.alt || R.name }))
+    : h('div', { class: 'photo none' }, h('span', {}, R.name));
+
+  const groups = R.groups.map(g => h('div', { class: 'grp' },
+    h('div', { class: 'g' }, g.name.replace(/^\S+ \S+ · /, '').replace(new RegExp('^' + per + '\\b'), st.n).replace(/^./, c => c.toUpperCase())),
+    ingsIn(g.id).map(i => h('div', { class: 'r' + (st.got.includes(i.id) ? ' got' : '') + (st.n !== per && i.g != null ? ' chg' : ''), onclick: live ? () => toggle('got', i.id) : null },
+      h('span', { class: 'nm' }, i.name.replace(new RegExp('\\b' + per + ' ×'), st.n + ' ×')), h('span', { class: 'dots' }), h('span', { class: 'q' }, amount(i, f))))));
+  const ing = h('div', { class: 'ing box' }, h('div', { class: 'lab' }, 'Ingredients', R.yield.each_g ? h('span', { class: 'dough' }, `${Math.round(R.yield.each_g * st.n / 10) * 10} g ${R.yield.mass_label || 'dough'}`) : ''),
+    st.layout === 'refined' ? h('div', { class: 'cols2' }, groups) : groups);
+
+  const method = h('div', { class: 'method box' }, h('div', { class: 'lab' }, 'Method'),
+    h('ol', { class: 'm' }, R.steps.map((s, k) => h('li', { class: st.done.includes(s.id) ? 'done' : '', onclick: live ? () => toggle('done', s.id) : null },
+      h('span', { class: 'no' }, k + 1),
+      h('div', {}, h('div', { class: 'hd' }, h('span', { class: 't' }, s.title), h('span', { class: 'tm' }, s.range + (s.est ? ', est.' : ''))),
+        h('div', { class: 'd' }, (s.short || s.do).replace('{n}', st.n)))))));
+
+  const gear = h('div', { class: 'gear box' }, h('div', { class: 'lab' }, "You'll need"),
+    h('ul', {}, R.gear.map(g => h('li', {}, svg(ICON[g.id] || ICON.bowl), g.name.replace(' (optional)', ', optional')))));
+
+  const tips = R.notes || R.tips || [];  // notes = the card's list; falls back to tips
+  const notes = h('div', { class: 'notes tint' }, h('div', { class: 'lab' }, 'Notes'),
+    h('ol', {}, tips.map((t, k) => h('li', {}, h('span', { class: 'n' }, String(k + 1).padStart(2, '0')), h('span', {}, t))),
+      R.keep ? h('li', { class: 'keep' }, h('span', { class: 'n' }, '—'), h('span', {}, R.keep)) : ''));
+
+  const foot = h('div', { class: 'foot' }, h('span', {}, [img ? 'Recipe and photograph: ' : 'Recipe: ', R.author, R.source ? ' · ' + R.source.replace(/^https?:\/\//, '') : ''].join('')), h('span', {}, 'Times marked est. are estimates.'));
+
+  app.replaceChildren(h('div', { class: 'page' }, head, stats, photo, ing, method, gear, notes, foot));
+}
+render();
+if (!live) { const z = fitPage(8.5, 11, { min: 0.6, max: 1.1 }); app.style.minHeight = (11 * 96 * 0.99 / z) + 'px'; }
+</script>
+</body></html>

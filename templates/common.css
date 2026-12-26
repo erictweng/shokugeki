@@ -1,0 +1,24 @@
+/* Shared look for all recipe-card versions. */
+:root {
+  --ink: #2a2522; --ink2: #6b5a4c; --ink3: #9a8573; --brand: #b5651d; --brand-d: #8d4c12;
+  --paper: #fffdf9; --cream: #f7efe6; --line: #e3d5c6; --dot: #d9c8b6;
+  --active: #b5651d; --machine: #6d8f5e; --wait: #9fb4c8; --oven: #c4553a;
+  --sans: -apple-system, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --serif: Georgia, "Times New Roman", serif;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); font: 10.5pt/1.42 var(--sans); }
+h1 { font: 700 24pt/1.05 var(--serif); margin: 0; color: #3b2a1e; }
+h1 small { font: 400 12pt var(--serif); color: #8a6a4f; margin-left: 6px; }
+h2 { font: 700 10pt/1.2 var(--sans); text-transform: uppercase; letter-spacing: .07em; color: var(--brand); margin: 0 0 6px; }
+.vtag { display: inline-block; font: 700 8pt var(--sans); letter-spacing: .08em; text-transform: uppercase; color: #fff; background: var(--brand); border-radius: 3px; padding: 2px 6px; }
+.hdr { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 2.5px solid var(--brand); padding-bottom: 6px; margin-bottom: 10px; }
+.hdr .meta { text-align: right; font-size: 8.6pt; color: var(--ink2); line-height: 1.45; }
+.hdr .meta b { color: #3b2a1e; }
+.foot { margin-top: 10px; padding-top: 5px; border-top: 1px solid var(--line); font-size: 7.6pt; color: var(--ink3); display: flex; justify-content: space-between; gap: 12px; }
+.chip { display: inline-block; border-radius: 10px; padding: 0 7px; font-size: 8.4pt; font-weight: 600; color: #fff; line-height: 16px; white-space: nowrap; }
+.box { background: var(--cream); border-left: 3px solid var(--brand); border-radius: 4px; padding: 6px 9px; font-size: 9pt; }
+.muted { color: var(--ink2); }
+.est { color: var(--ink3); font-size: .85em; }
+.k-active { background: var(--active); } .k-machine { background: var(--machine); } .k-wait { background: var(--wait); } .k-oven { background: var(--oven); }
+@media print { .noprint { display: none !important; } }
