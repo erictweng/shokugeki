@@ -38,13 +38,13 @@
   {"id": "bench", "name": "bench scraper"}
  ],
  "steps": [
-  {"id": "s1", "title": "Tangzhong", "kind": "active", "min": 8, "range": "5–10 min", "uses": ["A"], "short": "Whisk A over low heat to a thick paste, about 150°F. Cool to warm.", "do": "Whisk Pan A over low heat until it thickens to a pudding-like paste, about 150°F. Cool until just warm."},
-  {"id": "s2", "title": "Mix", "kind": "machine", "min": 4, "range": "3–5 min", "uses": ["B", "C"], "short": "B, C and the cooled paste in the mixer. Low speed till shaggy.", "do": "Put Bowl B, Jug C and the cooled tangzhong in the mixer. Dough hook, low speed, until no dry flour is left."},
-  {"id": "s3", "title": "Knead", "kind": "machine", "min": 12, "range": "10–15 min", "est": true, "uses": ["D"], "short": "Add D a little at a time. Medium speed till smooth and stretchy.", "do": "Add the soft butter a piece at a time, then knead on medium until smooth and it stretches thin without tearing."},
+  {"id": "s1", "title": "Tangzhong", "kind": "active", "min": 8, "range": "5–10 min", "uses": ["A"], "short": "Whisk the tangzhong over low heat to a thick paste, about 150°F. Cool to warm.", "do": "Whisk Pan A over low heat until it thickens to a pudding-like paste, about 150°F. Cool until just warm."},
+  {"id": "s2", "title": "Mix", "kind": "machine", "min": 4, "range": "3–5 min", "uses": ["B", "C"], "short": "Dry mix, wet mix and the cooled paste in the mixer. Low speed till shaggy.", "do": "Put Bowl B, Jug C and the cooled tangzhong in the mixer. Dough hook, low speed, until no dry flour is left."},
+  {"id": "s3", "title": "Knead", "kind": "machine", "min": 12, "range": "10–15 min", "est": true, "uses": ["D"], "short": "Add the soft butter a little at a time. Medium speed till smooth and stretchy.", "do": "Add the soft butter a piece at a time, then knead on medium until smooth and it stretches thin without tearing."},
   {"id": "s4", "title": "First rise", "kind": "wait", "min": 60, "range": "45–75 min", "est": true, "uses": [], "short": "Cover and rise till doubled.", "do": "Shape into a ball, cover, and let rise somewhere warm until doubled."},
   {"id": "s5", "title": "Divide + shape", "kind": "active", "min": 12, "range": "10–15 min", "uses": [], "short": "Cut {n} × 61 g pieces, round each into a tight ball, set in the pan.", "do": "Cut into equal pieces, round each into a tight ball and set them seam-side down in the pan."},
   {"id": "s6", "title": "Final proof", "kind": "wait", "min": 45, "range": "35–50 min", "est": true, "uses": [], "short": "Cover, proof till puffy and touching. Oven on 25 min in.", "do": "Cover and proof until the balls are puffy and touching."},
-  {"id": "s7", "title": "Wash + bake", "kind": "oven", "min": 20, "range": "18–22 min", "uses": ["E"], "short": "Brush with E. Bake at 350°F till deep golden, 190°F inside.", "do": "Brush with egg wash. Bake until deep golden and about 190°F in the center."},
+  {"id": "s7", "title": "Wash + bake", "kind": "oven", "min": 20, "range": "18–22 min", "uses": ["E"], "short": "Brush with egg wash. Bake at 350°F till deep golden, 190°F inside.", "do": "Brush with egg wash. Bake until deep golden and about 190°F in the center."},
   {"id": "s8", "title": "Cool", "kind": "wait", "min": 10, "range": "10 min", "uses": [], "short": "Cool in the pan 10 min, then pull apart.", "do": "Cool in the pan for 10 minutes, then lift out and pull apart."}
  ],
  "events": [{"at_step": "s6", "offset_min": 25, "title": "Oven on → 350°F", "why": "Most ovens need about 20 minutes to heat."}],

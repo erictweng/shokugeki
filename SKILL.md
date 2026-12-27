@@ -21,6 +21,7 @@ Someone shares a recipe and wants it as a card, a printable, or something to coo
 2. **Write `<slug>.json`** in the shape of `examples/milk-bread-rolls.json`:
    - Group ingredients by container or stage (`"Bowl A · dry"`), in the order they're used.
    - `steps[].short` is one line each, with `{n}` wherever the piece count appears ("Cut {n} × 80 g pieces").
+   - Name things in plain words in steps ("the dry mix", "the pear liquid"), never by group letter ("Blend B"). The card hides the `Bowl B ·` prefix, so a reader never sees what the letter means.
    - Add `blurb` (1–2 sentences on what makes the dish special), `notes` (3–4 tips worth a cook's attention), `keep` (storage and reheating) and `scaling.extra_active_min` if hands-on time grows with the batch.
    - Credit the source in `author` and `source`. Put a photo next to the file and point `original.image` at it, but only if you're allowed to use it.
 3. **Build:** `python3 build.py <slug>.json` (the Editorial layout). `--layout all` renders all three in parallel when the person wants to compare. Each line must say `1 page(s)` with no `JS ERROR`.
